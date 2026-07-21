@@ -1,7 +1,18 @@
-# Ignorar configuraciones de editores
-.vscode/
-.idea/
+# Dependencias
+/src/vendor/
+node_modules/
 
-# Archivos del sistema
+# Archivos de entorno y seguridad
+.env
+.env.local
+.env.*.local
+
+# Archivos del sistema operativo (Mac/Windows)
 .DS_Store
 Thumbs.db
+desktop.ini
+
+# Logs y bases de datos locales
+/src/storage/logs/*.log
+*.sqlite
+*.db

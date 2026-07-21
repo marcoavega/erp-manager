@@ -1,36 +1,33 @@
-version: '3.8'
-
 services:
-  # 1. Tu servidor Web (PHP + Apache)
   web:
-    image: php:8.2-apache
+    build: .
     container_name: erp_web
     ports:
-      - "8081:80"
+      - "8081:80"                  
     volumes:
-      - ./src:/var/www/html
+      - ./src:/var/www/html        # Toda tu carpeta src se vuelve el servidor web
     depends_on:
       - db
 
-  # 2. Tu Base de Datos MySQL
   db:
     image: mysql:8.0
     container_name: erp_db
     environment:
-      MYSQL_ROOT_PASSWORD: root
+      MYSQL_ROOT_PASSWORD: "3298"
       MYSQL_DATABASE: erp_manager_db
+      MYSQL_USER: erp_user
+      MYSQL_PASSWORD: "3298"
     ports:
-      - "3307:3306"
+      - "3307:3306"                
 
-  # 3. Administrador de Base de Datos (phpMyAdmin)
   phpmyadmin:
     image: phpmyadmin/phpmyadmin
     container_name: erp_pma
     environment:
       PMA_HOST: db
       PMA_USER: root
-      PMA_PASSWORD: root
+      PMA_PASSWORD: "3298"
     ports:
-      - "8082:80"
+      - "8082:80"                  
     depends_on:
       - db

@@ -1,0 +1,21 @@
+# 1. SEGURIDAD: Evita que el navegador muestre una lista de tus archivos
+Options -Indexes
+
+# 2. SEGURIDAD: Nadie puede leer este archivo de configuración
+<Files .htaccess>
+    Require all denied
+</Files>
+
+# 3. ENRUTAMIENTO: Activar el motor de URLs amigables
+RewriteEngine On
+RewriteBase /
+
+# 4. EXCEPCIÓN DE RECURSOS: No bloquear archivos estáticos (CSS oscuros, JS, imgs)
+RewriteCond %{REQUEST_URI} !^/assets/
+
+# 5. CONDICIONES: Si la URL solicitada NO es un archivo ni carpeta real...
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# 6. REGLA FINAL: ...mándala al index.php
+RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
